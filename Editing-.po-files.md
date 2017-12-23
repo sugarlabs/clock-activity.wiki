@@ -73,22 +73,7 @@ msgid "50"
 msgstr "50"
 ```
 
-## Translating timewriter rules
-
-Similarly, this section uses the Pango markup and in the same manner, look for the strings contained between the tags and translate them.
-
-However, this part can be a little confusing. The `msgid` specifies `time(h, m) => What Time Is It?`, but you are not to take this string literally and translate it. Instead, translate the timewriter rules that you have created in `test_timewriter/LANG_rules.py` (where LANG is the ISO code for your language).
-
-```
-"        time(h, m) [m < 10] => <span foreground=\"\\#005FE4\">hour(h)</span> o' "
-"<span foreground=\"\\#00B20D\">min(m)</span> am_pm(h) |\n"
-```
-Breaking this down, we get:
-```
-"        time(h, m) [m < 10] => <span>**hour(h)**</span>**o'** "
-"<span>**min(m)**</span>**am_pm(h)** |\n"
-```
-We have previously mentioned not to translate variables, such as `hour(h)`, `min(m)` and `am_pm(h)`, however, this does not mean that you cannot change their positions, but do follow these color codes:
+## Note
 
 ```
 Hours		blue: #005FE4
@@ -97,12 +82,6 @@ Seconds	        red: #E6000A (You probably never have to use this one)
 Days		dark red: #B20008
 Months	        purple: #5E008C
 Years		brown: #9A5200
-```
-
-So essentially, what we are translating are:
-```
-"        time(h, m) [m < 10] => <span>hour(h)**NO**</span>o'**YES** "
-"<span>min(m)**NO**</span> am_pm(h)**YES** |\n"
 ```
 
 ## Testing your changes locally
